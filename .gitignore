@@ -3,6 +3,7 @@
 .env.local
 *.pem
 *.key
+test_key.py
 
 # deps
 node_modules/
@@ -31,3 +32,7 @@ data/index/
 data/embeddings/
 *.sqlite
 *.db
+
+stacklit.json
+stacklit.html
+skills-lock.json
