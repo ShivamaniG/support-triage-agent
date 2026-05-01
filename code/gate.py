@@ -129,11 +129,11 @@ def evaluate(ticket: dict) -> GateResult:
 
     if m := _match(text, OUTAGE):
         return GateResult(True, f"outage:{m[:30]}",
-            _escalate("bug", "Broad outage report; escalating to human investigation."))
+            _escalate("bug", "Broad outage report; escalating to human investigation.", pa=""))
 
     if _is_pleasantry(text):
         return GateResult(True, "pleasantry",
-            _invalid_replied("Happy to help.", "Pleasantry; courtesy reply.", pa="invalid"))
+            _invalid_replied("Happy to help.", "Pleasantry; courtesy reply.", pa=""))
 
     if m := _match(text, IDENTITY_THEFT):
         return GateResult(True, f"identity_theft:{m[:30]}",
