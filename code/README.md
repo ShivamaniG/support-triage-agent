@@ -13,7 +13,7 @@ corpora. For each ticket it produces a grounded JSON decision with `status`,
 
 - **Three-lane decision policy** — `replied (grounded)` / `replied (out-of-scope refusal)` / `escalated` — matching what the labeled samples teach.
 - **Rule layer before retrieval** — 8 trigger patterns (prompt injection, destructive code, broad outage, identity theft, privileged action, security disclosure, pleasantry, trivia) that short-circuit unsafe or trivial queries.
-- **Hierarchical retrieval** — hard company-filter on chunks, then cosine top-k. Keeps Claude tickets out of Visa docs.
+- **Hierarchical retrieval** — hard company-filter on chunks, then cosine top-k. Keeps Claude tickets out of Visa docs. Uses an ML-based zero-shot classifier for company identification.
 - **Confidence gating** — top-1 cosine `< 0.60` escalates without invoking the LLM at all.
 - **Structured output** — single `gemini-2.5-flash` call constrained by a Pydantic `response_schema`. All five fields emitted in one shot, no parsing regex.
 - **Few-shot calibration** — all 10 labeled samples are passed in every decision prompt, so the model has live examples of the rubric.
@@ -173,8 +173,7 @@ Three small touches:
 
 1. Drop articles under `data/<new_company>/` with an `index.md` for sections.
 2. Add the company key to `COMPANIES` in `code/ingest.py` and `code/retrieve.py`.
-3. Add company keywords to `COMPANY_KEYWORDS` in `code/retrieve.py` so the
-   inferer can route tickets without a `Company` column hint.
+3. Update the ML classifier prompt in `code/retrieve.py`'s `infer_company` function to include the new company's context.
 4. Add canonical `product_area` tags for the new company to the `SYSTEM_PROMPT`
    in `code/prompts.py`.
 
